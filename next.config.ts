@@ -1,10 +1,15 @@
-import type { NextConfig } from "next";
+import withSvgr from "next-svgr"
 
-const nextConfig: NextConfig = {
+const nextConfig = withSvgr({
   /* config options here */
   images: {
-    domains: ["files.stripe.com"],
-  },
-};
+    remotePatterns: [{
+      protocol: "https",
+      hostname: "i.ibb.co",
+      port: "",       // opcional
+      pathname: "/**",
+    }]
+  }
+});
 
 export default nextConfig;

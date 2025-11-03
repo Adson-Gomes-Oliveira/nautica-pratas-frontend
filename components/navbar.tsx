@@ -30,18 +30,27 @@ export const Navbar = () => {
     <nav className="sticky top-0 z-50 bg-white shadow">
       <div className="container mx-auto flex items-center justify-between px-4 py-4">
         <Link href="/" className="hover:text-blue-600">
-          My Ecommerce
+          Naútica Pratas
         </Link>
         <div className="hidden md:flex space-x-6">
-          <Link href="/">Home</Link>
-          <Link href="/products" className="hover:text-blue-600">
-            Products
+          <Link href="/">Inicio</Link>
+          <Link href="/products/bracelets" className="hover:text-blue-600">
+            Pulseiras
           </Link>
-          <Link href="/checkout" className="hover:text-blue-600">
-            Checkout
+          <Link href="/products/necklaces" className="hover:text-blue-600">
+            Colares
+          </Link>
+          <Link href="/products" className="hover:text-blue-600">
+            Outros Produtos
           </Link>
         </div>
         <div className="flex items-center space-x-4">
+          {/* <Link href="/register">
+            Entrar
+          </Link>
+          <Link href="/register">
+            Cadastre-se
+          </Link> */}
           <Link href="/checkout" className="relative">
             <ShoppingCartIcon className="h-6 w-6" />
             {cartCount > 0 && (

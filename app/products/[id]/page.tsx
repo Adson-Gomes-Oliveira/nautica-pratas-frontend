@@ -1,5 +1,5 @@
 import { ProductDetail } from "@/components/product-detail";
-import { stripe } from "@/lib/stripe";
+import products from "@/temp-db/products.json";
 
 export default async function ProductPage({
   params,
@@ -7,9 +7,7 @@ export default async function ProductPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const product = await stripe.products.retrieve(id, {
-    expand: ["default_price"],
-  });
+  const product = products.find((prod) => prod.product_id = id);
 
   const plainProduct = JSON.parse(JSON.stringify(product));
   return <ProductDetail product={plainProduct} />;
